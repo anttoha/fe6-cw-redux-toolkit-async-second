@@ -17,6 +17,7 @@ const initialState = {
   items: [],
   favorites: [],
   status: "idle",
+  search: "",
 };
 
 const deresSlice = createSlice({
@@ -31,6 +32,9 @@ const deresSlice = createSlice({
         } else {
             state.favorites.push(id);
         };
+    },
+    setSearch: (state, action) => {
+        state.search = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -49,5 +53,5 @@ const deresSlice = createSlice({
   },
 });
 
-export const { toggleFavorite } = deresSlice.actions;
+export const { toggleFavorite, setSearch } = deresSlice.actions;
 export default deresSlice.reducer;
