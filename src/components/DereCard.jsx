@@ -12,7 +12,7 @@ const DereCard = ({dere}) => {
       <div className="p-4">
         <div className="items-center justify-between flex">
           <h2 className="text-xl font-bold">{dere.name}</h2>
-          <span className="text-green-200">{dere.slug} ({dere.japanese})</span>
+          <span className="text-green-200">{dere.slug} {dere.japanese && `(${dere.japanese})`}</span>
         </div>
 
         <p className='mt-2 text-sm text-violet-500'>{dere.description}</p>

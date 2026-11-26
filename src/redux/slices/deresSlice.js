@@ -18,10 +18,12 @@ const initialState = {
   favorites: [],
   status: "idle",
   search: "",
+  sortAsc: false,
+  category: "all",
 };
 
 const deresSlice = createSlice({
-  name: "app",
+  name: "deres",
   initialState,
   reducers: {
     toggleFavorite: (state, action) => {
@@ -35,6 +37,12 @@ const deresSlice = createSlice({
     },
     setSearch: (state, action) => {
         state.search = action.payload;
+    },
+    toggleSort: (state) => {
+        state.sortAsc = !state.sortAsc;
+    },
+    setCategory: (state, action) => {
+        state.category = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -53,5 +61,5 @@ const deresSlice = createSlice({
   },
 });
 
-export const { toggleFavorite, setSearch } = deresSlice.actions;
+export const { toggleFavorite, setSearch, toggleSort, setCategory } = deresSlice.actions;
 export default deresSlice.reducer;
